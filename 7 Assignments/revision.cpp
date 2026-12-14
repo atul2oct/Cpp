@@ -2,6 +2,15 @@
 #include<string.h>
 using namespace std;
 
+void reverseString(string& str,int start,int end){
+    if(start >= end){
+        return;
+    }
+
+    swap(str[start],str[end]);
+
+    reverseString(str,start+1,end-1);
+}
 void lastOccLTR(string& str, char& x, int idx, int& ans){
     // base case
     if(idx >= str.size()){
@@ -35,11 +44,14 @@ void lastOccRTL(string& str, char& x, int idx, int& ans){
 int main(){
     string str;
     cin>>str;
-    char x;
-    cin>>x;
+    // char x;
+    // cin>>x;
     int ans=-1;
     // lastOccLTR(str,x,0,ans);
     // cout<<ans<<endl;
-    lastOccRTL(str,x,str.size()-1,ans);
-    cout<<ans<<endl;
+    // lastOccRTL(str,x,str.size()-1,ans);
+    // cout<<ans<<endl;
+    reverseString(str,0,str.size()-1);
+    cout<<str<<endl;
+    return 0;
 }
