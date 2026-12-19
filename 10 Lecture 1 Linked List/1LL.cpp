@@ -14,18 +14,29 @@ class Node{
         this->data = data;
         this->next = nullptr;
     }
+};
+
+void print(Node* head){
+    Node* temp = head;
+    while(temp != nullptr){
+        cout<<temp->data<<" ";
+        temp = temp->next;
+    }
 }
+
 int main()
 {
-    Node* first = new Node();
-    Node* second = new Node();
-    Node* thrid = new Node();
-    Node* fourth = new Node();
-    Node* fifth = new Node();
+    Node* first = new Node(10);
+    Node* second = new Node(20);
+    Node* thrid = new Node(30);
+    Node* fourth = new Node(40);
+    Node* fifth = new Node(50);
 
     first->next = second;
     second->next = thrid;
     thrid->next = fourth;
     fourth->next = fifth;
+    cout<<"Linked List: "<<endl;
+    print(first);
     return 0;
 }
