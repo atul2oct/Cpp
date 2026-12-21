@@ -101,6 +101,47 @@ void insertAtPosition(Node* &head, Node* &tail, int data, int position){
     }
 }
 
+void deleteAtPosition(Node* &head, Node* &tail, int position){
+    // if LL is empty
+    if(head == nullptr) {
+        cout << "List is empty, cannot delete" << endl;
+        return;
+    }
+    // delete at headnode
+    else if(position == 1) {
+        Node* temp = head;
+        head = head->next;
+        head->prev = nullptr;
+        temp->next = nullptr;
+        delete temp;
+    }
+    // delete at tailnode
+    else if(position >= length(head)) {
+        Node* temp = tail;
+        tail = tail->prev;
+        tail->next = nullptr;
+        temp->prev = nullptr;
+        delete temp;
+    }
+    // delete at middle node
+    else {
+        Node* left = head;
+        while(position - 1 > 1) {
+            left = left->next;
+            position--;
+        }
+        Node* right = left->next->next;
+        Node* currToDelete = left->next;
+
+        left->next = right;
+        right->prev = left;
+
+        currToDelete->next = nullptr;
+        currToDelete->prev = nullptr;
+        delete currToDelete;
+    }
+}
+
 int main() {
     cout << "Doubly linked list implementation in C++" << endl;
     Node* head = new Node(10);
@@ -125,6 +166,15 @@ int main() {
     print(head);
     insertAtPosition(head, tail, 50, 6);
     cout<<"updated list after inserting 50 at position 6: ";
+    print(head);
+    deleteAtPosition(head, tail, 1);
+    cout<<"updated list after deleting node at position 1: ";
+    print(head);
+    deleteAtPosition(head, tail, length(head));
+    cout<<"updated list after deleting node at position " << length(head) << ": ";
+    print(head);
+    deleteAtPosition(head, tail, 3);
+    cout<<"updated list after deleting node at position 3: ";
     print(head);
     return 0;
 }
