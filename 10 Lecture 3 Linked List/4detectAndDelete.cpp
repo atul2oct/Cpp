@@ -85,7 +85,7 @@ Node* detect_delete_loop(Node* &head){
     return slow;
 }
 
-Node* checkForLoopBabbar(Node* &head){
+Node* checkDeleteLoopBabbar(Node* &head){
     // LL is empty
     if(head == nullptr){
         cout<<"LL is empty"<<endl;
@@ -112,9 +112,14 @@ Node* checkForLoopBabbar(Node* &head){
         }
     }
 
+    // slow and fast meet only at starting of loop and previous of start-loop node in cycle we have to make last node next point null
+    Node* prev = fast;
     while(slow != fast){
         slow=slow->next;
         fast=fast->next;
+        if(slow != fast){
+            prev = fast;
+        }
     }
 
     return slow;
@@ -144,7 +149,7 @@ int main() {
     print(head); //infinte loop will be created because of the loop in the linked list
 
     // cout<<"starting point for loop in LL is at: "<<detect_delete_loop(head)->data<<endl;
-    cout<<"starting point for loop in LL is at: "<<checkForLoopBabbar(head)->data<<endl;
+    cout<<"starting point for loop in LL is at: "<<checkDeleteLoopBabbar(head)->data<<endl;
 
     return 0;
 }
