@@ -76,6 +76,7 @@ Node* reverseKgroup(Node* &head, int k){
     // return the new head of the reversed linked list
     return prev;
 }
+
 int main() {
     cout << "Linked list implementation in C++" << endl;
     Node* head = new Node(10);

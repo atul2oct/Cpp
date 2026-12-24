@@ -1,0 +1,96 @@
+// find given LL is circular or not
+// detect and delete loop in node of linked list implementation in C++
+// 10 -> 20 -> 30 -> 40 -> 50 -> 60 -> 70 -> 80 -> 90|
+//                         ^                         |
+//                         |-------------------------|
+
+#include <iostream>
+using namespace std;
+
+class Node {
+    public:
+    int data;
+    Node* next;
+
+    Node() {
+        this->data = 0;
+        this->next = nullptr;
+    }
+    Node(int data) {
+        this->data = data;
+        this->next = nullptr;
+}
+};
+
+void print(Node* &head) {
+    Node* temp = head;
+    int count = 10; // to avoid infinite loop in case of circular linked list
+    while (temp != nullptr && count--) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+    cout << endl;
+};
+
+// approach 1 pointer traverse all nodes of LL then match head with everyone becasue any one node have address insede not value
+// 2 pointer slow fast
+// Approach 2: using slow and fast pointer
+// 1. to detect loop in linked list when slow and fast pointer meet then loop is present in linked list else fast != nullptr then no loop is present in linked list.
+bool checkForLoop(Node* &head){
+    // LL is empty
+    if(head == nullptr){
+        cout<<"LL is empty"<<endl;
+        return false;
+    }
+
+    Node * slow = head;
+    Node* fast = head;
+
+    while(fast != nullptr){
+        fast = fast->next;
+        
+        if(fast !=nullptr){
+            fast = fast->next;
+            slow = slow->next;
+        }
+
+        // check for fast == slow
+        if(fast == slow){
+            // found the loop now return
+            cout<<"Loop found at: "<<slow->data<<endl;
+            return true;
+        }
+    }
+    cout<<"No loop found"<<endl;
+    return false;
+}
+// 3 using map
+
+
+int main() {
+    cout << "Linked list implementation in C++" << endl;
+    Node* head = new Node(10);
+    Node* second = new Node(20);
+    Node* third = new Node(30);
+    Node* fourth = new Node(40);
+    Node* fifth = new Node(50);
+    Node* sixth = new Node(60) ;
+    Node* seventh = new Node(70);
+    Node* eighth = new Node(80);
+    Node* ninth = new Node(90);
+
+    head->next = second;
+    second->next = third;
+    third->next = fourth;
+    fourth->next = fifth;
+    fifth->next = sixth;
+    sixth->next = seventh;
+    seventh->next = eighth;
+    eighth->next = ninth;
+    ninth->next = fifth; // creating a loop in the linked list
+    print(head); //infinte loop will be created because of the loop in the linked list
+    // head = reverseKgroup(head, 3);
+    // cout<<"updated linked list is: "<<endl;
+    cout<<checkForLoop(head);
+    return 0;
+}
