@@ -105,16 +105,25 @@ bool isPalindrome(Node* &head){
 
 int main() {
     cout << "Linked list implementation in C++" << endl;
+    // Node* head = new Node(1);
+    // Node* second = new Node(2);
+    // Node* third = new Node(3);
+    // Node* fourth = new Node(4);
+    // Node* fifth = new Node(5);
+    // Node* sixth = new Node(4) ;
+    // Node* seventh = new Node(3);
+    // Node* eighth = new Node(2);
+    // Node* ninth = new Node(1);
+
     Node* head = new Node(1);
     Node* second = new Node(2);
     Node* third = new Node(3);
     Node* fourth = new Node(4);
-    Node* fifth = new Node(5);
-    Node* sixth = new Node(4) ;
-    Node* seventh = new Node(3);
-    Node* eighth = new Node(2);
-    Node* ninth = new Node(1);
-
+    Node* fifth = new Node(4);
+    Node* sixth = new Node(3) ;
+    Node* seventh = new Node(2);
+    Node* eighth = new Node(1);
+    
     head->next = second;
     second->next = third;
     third->next = fourth;
@@ -122,8 +131,8 @@ int main() {
     fifth->next = sixth;
     sixth->next = seventh;
     seventh->next = eighth;
-    eighth->next = ninth;
-    ninth->next = nullptr; // creating a loop in the linked list
+    eighth->next = nullptr;
+    // ninth->next = nullptr; // creating a loop in the linked list
     print(head);
 
     isPalindrome(head) ? cout<<" Palindrom " : cout<<" Not Palindrom";
