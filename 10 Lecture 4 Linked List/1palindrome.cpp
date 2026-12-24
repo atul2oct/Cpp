@@ -38,9 +38,70 @@ int length(Node* &head) {
     return len;
 };
 
-// Approach 1: make and reverse LL and compare
+// Approach 1: make and reverse LL and compare t/c: O(n) s/c: o(n)
 
-// Approach 2: using slow and fast pointer
+// Approach 2: using 2 pointer t/c: O(n) s/c: o(1)  1 -> 2 -> 3 -> 4 -> 5 -> 4 -> 3 -> 2 -> 1
+// find middle 1 -> 2 -> 3 -> 4 -> 5(middle)  4 -> 3 -> 2 -> 1
+// then reverse LL after middle LL1: 1 -> 2 -> 3 -> 4 -> 5     LL2: 1 -> 2 -> 3 -> 4 ->null
+// comprare both the LL from start.
+Node* reverseLL(Node* head){
+    Node* prev = nullptr;
+    Node* curr = head;
+    Node* next = nullptr;
+
+    while (curr!=nullptr)
+    {
+        next = curr->next;
+        curr->next = prev;
+        prev = curr;
+        curr = next;        
+    }
+    return prev;
+    
+}
+
+bool isPalindrome(Node* &head){
+    if(head == nullptr){
+        return true;
+    }
+
+    if(head -> next == nullptr){
+        return true;
+    }
+    // step 1: find middle
+    Node* fast = head;
+    Node* slow = head;
+
+    while(fast != nullptr){
+        fast = fast -> next;
+        if(fast != nullptr){
+            fast = fast -> next;
+            slow = slow -> next;
+        }
+    }
+    // slow is pointing to middle node of LL
+    // step 2 reverse LL after middle node 1 -> 2 -> 3 -> 4 -> 5(slow) -> 4(slow->next) -> 3 -> 2 -> 1
+    Node* reversedLL = reverseLL(slow->next);
+    // join the LL into reverse left part
+    slow->next = reversedLL;
+
+    // step 3: start comparing
+    Node* temp1 = head;
+    Node* temp2 = reversedLL;
+
+    while(temp2 != nullptr){
+        if(temp1->data != temp2->data){
+            // not a palindrome
+            return false;
+        }
+        // if data is equal move forward
+        temp1 = temp1->next;
+        temp2 = temp2->next;
+    }
+    // data is equal 
+    return true;
+
+}
 
 int main() {
     cout << "Linked list implementation in C++" << endl;
@@ -64,6 +125,8 @@ int main() {
     eighth->next = ninth;
     ninth->next = nullptr; // creating a loop in the linked list
     print(head);
+
+    isPalindrome(head) ? cout<<" Palindrom " : cout<<" Not Palindrom";
 
     return 0;
 }
