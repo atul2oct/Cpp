@@ -61,6 +61,7 @@ Node* reverseLL(Node* head){
 }
 
 bool isPalindrome(Node* &head){
+
     if(head == nullptr){
         return true;
     }
@@ -69,7 +70,7 @@ bool isPalindrome(Node* &head){
         return true;
     }
     // step 1: find middle
-    Node* fast = head;
+    Node* fast = head->next;
     Node* slow = head;
 
     while(fast != nullptr){
@@ -79,6 +80,16 @@ bool isPalindrome(Node* &head){
             slow = slow -> next;
         }
     }
+    // if fast start from head 
+    // in Even case 1 2 3 4 4(this will be mid) 3 2 1 
+    // in odd case 1 2 3 4(this will be mid) 5 4 3 2 1 
+
+    // if fast start from head -> next 
+    // in Even case 1 2 3 4(this will be mid) 4 3 2 1 
+    // in odd case 1 2 3 4(this will be mid) 5 4 3 2 1 
+
+    // better to use fast from head -> next and slow remains same in both start from head
+    
     // slow is pointing to middle node of LL
     // step 2 reverse LL after middle node 1 -> 2 -> 3 -> 4 -> 5(slow) -> 4(slow->next) -> 3 -> 2 -> 1
     Node* reversedLL = reverseLL(slow->next);
@@ -123,7 +134,7 @@ int main() {
     Node* sixth = new Node(3) ;
     Node* seventh = new Node(2);
     Node* eighth = new Node(1);
-    
+
     head->next = second;
     second->next = third;
     third->next = fourth;
