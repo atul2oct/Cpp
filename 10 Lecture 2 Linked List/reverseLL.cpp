@@ -51,6 +51,9 @@ Node* reverseLL(Node* &prev, Node* &curr) {
 
 // iteration
 void reverseLLIterative(Node* &head) {
+
+    // better to use fast from head -> next and slow remains same in both start from head
+    
     Node* prev = nullptr;
     Node* curr = head;
     Node* next = nullptr;
