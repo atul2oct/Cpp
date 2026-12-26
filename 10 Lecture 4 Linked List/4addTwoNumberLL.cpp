@@ -52,6 +52,8 @@ Node* reverse(Node* &head){
     return prev;
 }
 Node* addTwoNumbers(Node* &head1, Node* &head2){
+    if(head1 == nullptr) return head2;
+    if(head2 == nullptr) return head1;
     Node* ansHead = nullptr;
     Node* ansTail = nullptr;
 
