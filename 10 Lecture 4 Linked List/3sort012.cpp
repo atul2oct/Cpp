@@ -314,7 +314,7 @@ int main() {
     cout<<"Input LL: ";
     print(head);
     cout<<endl<<"Output LL: ";
-    Node* newHead = Sort2Babbar(head);
+    Node* newHead = Sort2Babbar(sixth->next);
     print(newHead);
     return 0;
 } 
