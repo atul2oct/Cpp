@@ -296,7 +296,86 @@ Node* Sort2Babbar(Node* &head){
     return zeroHead;
 }
 
-int main() {
+// gfg babbar code red 
+
+void inserAt(Node* &head, Node* &tail, Node* toInsert) {
+    // toInsert-> serperated Node to insert to tail of 0s,1s,2s LL
+    // head tail of 0s1s2s LL
+    if(head == NULL){
+        // LL is empty
+        head = toInsert;
+        tail = toInsert;
+    }else{
+        // LL is not empty so insert at tail node
+        tail -> next = toInsert;
+        tail = tail -> next;
+    }
+}
+
+Node* segregate(Node* head) {
+    // code here
+    // head and tail for 0s, 1s,2s LL
+    Node* zeroHead = NULL;
+    Node* oneHead = NULL;
+    Node* twoHead = NULL;
+    Node* oneTail = NULL;
+    Node* zeroTail = NULL;
+    Node* twoTail = NULL;
+    
+    Node* curr = head;
+    
+    while(curr != NULL){
+        // har node isolate krna hai ur appropriate LL me add krna hai
+        Node* toInsert = curr;
+        // next node pe gae
+        curr = curr -> next;
+        // isolate
+        toInsert -> next = NULL;
+        
+        if(toInsert -> data == 0){
+            inserAt(zeroHead, zeroTail, toInsert);
+        }else if(toInsert -> data == 1){
+            inserAt(oneHead, oneTail, toInsert);
+        }else {
+            // if(toInsert -> data == 2){
+            inserAt(twoHead, twoTail, toInsert);
+        }
+        
+        // already next pe hai 
+    }
+    // 3 LL complete
+    // we have to merge 0s 1s 2nd LL
+    
+    if(zeroHead != NULL){
+        // zero is non empty
+        if(oneHead != NULL){
+            // one is non empty
+            zeroTail -> next = oneHead;
+            // two empty ho ya na does not matter
+            oneTail -> next = twoHead;
+            return zeroHead;
+        }else{
+            // one is empty
+            // two empty ho ya na does not matter
+            zeroTail -> next = twoHead;
+            return zeroHead;
+        }
+    }else{
+        // zero is empty
+        if(oneHead != NULL){
+            // one is non empty
+            oneTail -> next = twoHead;
+            // two empty ho ya na does not matter
+            return oneHead;
+        }else{
+            // one is empty
+            // two empty ho ya na does not matter
+            return twoHead;
+        }
+    }
+}
+
+    int main() {
     // cout << "Linked list implementation in C++" << endl;
 
     Node* head = new Node(1);

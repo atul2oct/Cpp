@@ -130,6 +130,24 @@ Node* checkDeleteLoopBabbar(Node* &head){
     return slow;
 }
 
+// using map
+Node *detectCycle(Node *head) {
+    unordered_map<Node *,bool> visited;
+    Node* curr = head;
+    while(curr != NULL){
+        if(visited[curr] == true){
+            // cycle present
+            return curr;
+        }else{
+            // not visited mark true
+            visited[curr] = true;
+            curr = curr -> next;
+        }
+    }
+    // no cycle present
+    return NULL;        
+}
+
 int main() {
     cout << "Linked list implementation in C++" << endl;
     Node* head = new Node(10);
