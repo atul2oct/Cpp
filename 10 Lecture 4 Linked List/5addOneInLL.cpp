@@ -52,7 +52,7 @@ Node* reverse(Node* &head){
     return prev;
 }
 Node* addOneNumber(Node* &head){
-    if(head == nullptr) return head;
+    if(head == nullptr) return new Node(1);
 
     // reverse both LL
     head = reverse(head);
@@ -80,6 +80,35 @@ Node* addOneNumber(Node* &head){
     head = reverse(head);
     return head;
 }
+
+// gfg submitted code
+Node* addOne(Node* head) {
+        // code here
+        if(head == nullptr) return new Node(1);
+        // reverse LL
+        head = reverse(head);
+        
+        // add 1
+        int carry = 1;
+        Node* curr = head;
+        while(curr != NULL){
+            int sum = carry + curr -> data;
+            int digit = sum % 10;
+            carry = sum / 10;
+            // modify LL
+            curr -> data = digit;
+            
+            // if +1 is there and LL is empty 
+            // case 99 +1 we have now 00 we need to +1
+            if(curr -> next == NULL && carry){
+                curr -> next = new Node(carry);
+                break;
+            }
+            curr = curr -> next;
+        }
+        // reverse again
+        return reverse(head);
+    }
 int main() {
 
     // Node* head = new Node(2);
