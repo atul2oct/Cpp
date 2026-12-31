@@ -116,7 +116,7 @@ int main() {
     cout<<"Input LL: ";
     print(head);
     cout<<endl<<"Output LL: ";
-    removeDuplicate(head);
+    removeDuplicateBabbar(head);
     print(head);
     return 0;
 } 
